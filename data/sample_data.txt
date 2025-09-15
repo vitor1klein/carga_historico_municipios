@@ -1,0 +1,11 @@
+Area	Question	Item	Actions
+Technology	What is Python?	Programming Language	Learn Python basics
+Technology	What is Python?	Programming Language	Practice coding exercises
+Technology	What is Python?	Programming Language	Build a project
+Business	How to manage projects?	Project Management	Create project plan
+Business	How to manage projects?	Project Management	Assign team members
+Business	How to manage projects?	Project Management	Track progress
+Education	What are learning methods?	Active Learning	Take notes
+Education	What are learning methods?	Active Learning	Practice problems
+Education	What are learning methods?	Active Learning	Teach others
+
