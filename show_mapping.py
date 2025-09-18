@@ -26,7 +26,7 @@ def show_data_mapping():
     print("    ├── area_id (UUID, FK) → tb_area")
     print("    ├── titulo (varchar(200)) ← Questao Abreviada")
     print("    ├── descricao (TEXT) ← Questao")
-    print("    ├── tipo_base (varchar(50)) = 'PADRAO'")
+    print("    ├── tipo_base (varchar(50)) = 'KATRU'")
     print("    └── dt_criacao, criado_por, etc.")
     
     print("\n  tb_item_base")
@@ -34,7 +34,7 @@ def show_data_mapping():
     print("    ├── questao_base_id (UUID, FK) → tb_questao_base")
     print("    ├── titulo (varchar(200)) ← Item Verificacao Abreviada")
     print("    ├── descricao (TEXT) ← Item Verificacao")
-    print("    ├── tipo_base (varchar(50)) = 'PADRAO'")
+    print("    ├── tipo_base (varchar(50)) = 'KATRU'")
     print("    └── dt_criacao, criado_por, etc.")
     
     print("\n  tb_acao_base")
@@ -42,7 +42,7 @@ def show_data_mapping():
     print("    ├── item_base_id (UUID, FK) → tb_item_base")
     print("    ├── titulo (varchar(200)) ← Questao Auxiliar (truncated)")
     print("    ├── descricao (TEXT) ← Questao Auxiliar")
-    print("    ├── tipo_base (varchar(50)) = 'PADRAO'")
+    print("    ├── tipo_base (varchar(50)) = 'KATRU'")
     print("    └── dt_criacao, criado_por, etc.")
     
     print("\n🔄 Data Flow:")
@@ -52,7 +52,7 @@ def show_data_mapping():
     
     print("\n📋 Default Values:")
     print("  • status = 'ATIVO' (for areas)")
-    print("  • tipo_base = 'PADRAO' (for questions, items, actions)")
+    print("  • tipo_base = 'KATRU' (for questions, items, actions)")
     print("  • dt_criacao = now() (automatic timestamp)")
     print("  • UUIDs are auto-generated for all primary keys")
 

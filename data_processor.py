@@ -46,8 +46,8 @@ class DataProcessor:
             question = self._get_or_create_question(
                 session, 
                 area.area_id, 
-                record.get('question_title'),
-                record.get('question_description')
+                record.get('questao'),
+                record.get('questao_abreviada')
             )
             if not question:
                 print(f"Skipping record {record.get('row_index', 'unknown')}: No question specified")
@@ -57,8 +57,8 @@ class DataProcessor:
             item = self._get_or_create_item(
                 session, 
                 question.questao_base_id, 
-                record.get('item_title'),
-                record.get('item_description')
+                record.get('item_verificacao'),
+                record.get('item_verificacao_abreviado')
             )
             if not item:
                 print(f"Skipping record {record.get('row_index', 'unknown')}: No item specified")
@@ -68,7 +68,7 @@ class DataProcessor:
             action = self._get_or_create_action(
                 session, 
                 item.item_base_id, 
-                record.get('action_description')
+                record.get('questao_auxiliar')
             )
             if not action:
                 print(f"Skipping record {record.get('row_index', 'unknown')}: No action specified")
@@ -79,78 +79,80 @@ class DataProcessor:
             raise
     
     def _get_or_create_area(self, session: Session, area_name: str) -> TbArea:
-        """Get existing area or create new one"""
+        """Get existing area or create new one based on uppercase area name"""
         if not area_name:
             return None
             
-        area = session.query(TbArea).filter(TbArea.nome == area_name).first()
+        # Use uppercase area name for uniqueness check
+        area_upper = area_name.upper()
+        area = session.query(TbArea).filter(TbArea.nome == area_upper).first()
         if not area:
-            area = TbArea(nome=area_name, status='ATIVO')
+            area = TbArea(nome=area_upper, status='ATIVO')
             session.add(area)
             session.flush()  # Get the ID
         return area
     
-    def _get_or_create_question(self, session: Session, area_id: str, question_title: str, question_description: str = None) -> TbQuestaoBase:
-        """Get existing question or create new one"""
-        if not question_title or not area_id:
+    def _get_or_create_question(self, session: Session, area_id: str, questao: str, questao_abreviada: str = None) -> TbQuestaoBase:
+        """Get existing question or create new one based on questao_abreviada"""
+        if not questao_abreviada or not area_id:
             return None
             
-        # Try to find existing question by title and area
+        # Try to find existing question by questao_abreviada and area
         question = session.query(TbQuestaoBase).filter(
             TbQuestaoBase.area_id == area_id,
-            TbQuestaoBase.titulo == question_title
+            TbQuestaoBase.titulo == questao_abreviada
         ).first()
         
         if not question:
             question = TbQuestaoBase(
                 area_id=area_id,
-                titulo=question_title,
-                descricao=question_description,
-                tipo_base='PADRAO'
+                titulo=questao_abreviada,
+                descricao=questao,
+                tipo_base='KATRU'
             )
             session.add(question)
             session.flush()
         return question
     
-    def _get_or_create_item(self, session: Session, question_id: str, item_title: str, item_description: str = None) -> TbItemBase:
-        """Get existing item or create new one"""
-        if not item_title or not question_id:
+    def _get_or_create_item(self, session: Session, question_id: str, item_verificacao: str, item_verificacao_abreviado: str = None) -> TbItemBase:
+        """Get existing item or create new one based on item_verificacao_abreviado"""
+        if not item_verificacao_abreviado or not question_id:
             return None
             
-        # Try to find existing item by title and question
+        # Try to find existing item by item_verificacao_abreviado and question
         item = session.query(TbItemBase).filter(
             TbItemBase.questao_base_id == question_id,
-            TbItemBase.titulo == item_title
+            TbItemBase.titulo == item_verificacao_abreviado
         ).first()
         
         if not item:
             item = TbItemBase(
                 questao_base_id=question_id,
-                titulo=item_title,
-                descricao=item_description,
-                tipo_base='PADRAO'
+                titulo=item_verificacao_abreviado,
+                descricao=item_verificacao,
+                tipo_base='KATRU'
             )
             session.add(item)
             session.flush()
         return item
     
-    def _get_or_create_action(self, session: Session, item_id: str, action_description: str) -> TbAcaoBase:
-        """Get existing action or create new one"""
-        if not action_description or not item_id:
+    def _get_or_create_action(self, session: Session, item_id: str, questao_auxiliar: str) -> TbAcaoBase:
+        """Get existing action or create new one based on questao_auxiliar"""
+        if not questao_auxiliar or not item_id:
             return None
             
-        # Try to find existing action by description and item
+        # Try to find existing action by questao_auxiliar and item
         action = session.query(TbAcaoBase).filter(
             TbAcaoBase.item_base_id == item_id,
-            TbAcaoBase.descricao == action_description
+            TbAcaoBase.descricao == questao_auxiliar
         ).first()
         
         if not action:
             action = TbAcaoBase(
                 item_base_id=item_id,
-                titulo=action_description[:200],  # Truncate to fit varchar(200)
-                descricao=action_description,
-                tipo_base='PADRAO'
+                titulo=questao_auxiliar[:200],  # Truncate to fit varchar(200)
+                descricao=questao_auxiliar,
+                tipo_base='KATRU'
             )
             session.add(action)
             session.flush()
